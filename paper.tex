@@ -1,0 +1,140 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title{Exercise measures across optimal martingale models}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\keywords{American option, martingale optimal transport, exercise measure, model uncertainty, convex order}
+\begin{document}
+\begin{abstract}
+For a two-date American claim, the optimal exercise decision can be unique in each maximizing model and vary across a continuum of such models. We construct an example with smooth compactly supported price densities, strictly convex continuation payoff and equal original and relaxed prices. For a countably supported first marginal and an atomless second marginal, we prove that every relaxed optimizer has the same terminal submeasure of exercised paths. This yields a mass and first moment test for uniqueness of the exercise measure across models.
+\end{abstract}
+\maketitle
+
+\section{The two exercise dates}
+Let $\mu\co\nu$ be integrable probability measures on $\R$ and write $\MM(\mu,\nu)$ for the laws $\pi(\dd x,\dd y)=\mu(\dd x)\pi_x(\dd y)$ with these marginals and $\int y\,\pi_x(\dd y)=x$ almost surely. The buyer receives $c_1(x)$ upon exercise at the first date and $c_2(x,y)$ otherwise. Assume continuous payoffs with $|c_1(x)|+|c_2(x,y)|\le v(x)+w(y)$ for continuous nonnegative $v\in L^1(\mu)$ and $w\in L^1(\nu)$. The upper price is
+\begin{equation}\label{eq:p}
+ P=\sup_{\pi\in\MM(\mu,\nu),\ 0\le\lambda\le\mu}
+ \left\{\int c_1\dd\lambda+
+ \int\!\!\int c_2(x,y)\pi_x(\dd y)(\mu-\lambda)(\dd x)\right\}.
+\end{equation}
+The exercise measure is $\lambda$. In the relaxation one maximizes $\int c_1\dd\gamma_1+\int c_2\dd\gamma_2$ over pairs of nonnegative martingale measures whose sum belongs to $\MM(\mu,\nu)$. Each positive conditional row has barycentre $x$. The resulting $\bar P$ satisfies $P\le\bar P$, since \eqref{eq:p} requires both parts to use the same kernel at each $x$.
+
+When $P=\bar P$, $\nu$ is absolutely continuous, $c_2(x,\cdot)$ is strictly convex and $c_1(x)\ne c_2(x,x)$ for $\mu$-almost every $x$, Lim \cite[Theorem 1.1]{L} proves that exercise is pure and unique for a given optimal model. He asks when uniqueness holds across models. We give a counterexample under these assumptions and a sufficient condition involving only the first marginal in the atomic case.
+
+\section{A family of optimal models}
+\begin{theorem}
+Under all the preceding hypotheses of Lim's theorem, there can be uncountably many distinct optimal exercise measures, including a mutually singular pair. Both marginals can have smooth densities with compact support in $(0,\infty)$.
+\end{theorem}
+\begin{proof}
+Use coordinates $z=x-10$, $w=y-10$. First take $z$ uniform on $[-2,2]$, with law $\mu_0$. Let $L_0^+$ and $L_1^+$ be uniform on $[3,4]$ and $[6,7]$, with means $a_0=7/2$ and $a_1=13/2$. Denote their reflections by $L_j^-$ and put $L_j=(L_j^++L_j^-)/2$. Prescribe the law of $w$ to be $(L_0+L_1)/2$ and take
+\[
+ c_1(x)=25,\qquad c_2(x,y)=(y-10)^2 .
+\]
+All prices are positive, the diagonal second payoff is at most $4$ on the first support, and the required envelope follows with $v=25$ and $w(y)=(y-10)^2$.
+
+For any symmetric Borel set $A\subset[-2,2]$ with $\mu_0(A)=1/2$, use the conditional law $K_0(z,\cdot)$ on $A$ and $K_1(z,\cdot)$ off $A$, where
+\[
+ K_j(z,\cdot)=\frac{1+z/a_j}{2}L_j^+
+               +\frac{1-z/a_j}{2}L_j^- .
+\]
+These are probability measures of mean $z$. Since both pieces have zero first moment, their contributions to the terminal law are $L_0/2$ and $L_1/2$. Thus the model has the prescribed marginals in convex order. Exercise on $A$ is strictly optimal in this model, since the terminal payoff is at most $16$ there and at least $36$ elsewhere.
+
+The function $\max\{25,(y-10)^2\}$ dominates both rewards even in the relaxation. Our decision realizes it pointwise, using a single kernel, so that
+\[
+ P=\bar P=\tfrac{25}{2}+\tfrac12\int_6^7 w^2\dd w=\tfrac{101}{3}.
+\]
+The sets $A_t=\{z:t\le|z|\le t+1\}$ for $0\le t\le1$ give distinct exercise measures. The two extreme choices are disjoint up to a null set.
+
+For smooth densities, replace the first law by a symmetric smooth density supported on $[-2,2]$ and positive in its interior. Replace each $L_j^+$ by a smooth density supported on its interval and use its actual mean $a_j>2$. If $F$ is the distribution function of $|z|$, the sets $\{z:t\le F(|z|)\le t+1/2\}$, $0\le t\le1/2$, have the required properties. The same pointwise upper bound is attained.
+\end{proof}
+
+\section{What remains fixed for atomic initial prices}
+Suppose $\mu=\sum_{i\in I}p_i\delta_{x_i}$ for distinct points, positive masses and $I$ finite or countable. Let $\nu$ be atomless and $c_2(x,\cdot)$ strictly convex for $\mu$-almost every $x$. For a relaxed maximizer write
+\[
+ \alpha_i=\gamma_1(\{x_i\}\times\cdot),\qquad
+ \beta_i=\gamma_2(\{x_i\}\times\cdot),\qquad
+ \alpha=\sum_i\alpha_i,\quad \beta=\sum_i\beta_i .
+\]
+
+\begin{lemma}\label{l:spread}
+For each nonzero $\alpha_i$, let $J_i$ be the interior of the convex hull of its support. Then $\beta(J_i)=0$.
+\end{lemma}
+\begin{proof}
+Otherwise some $\beta_j$ charges a compact interval $[a,b]\subset J_i$. Choose bounded portions of $\alpha_i$ of positive mass strictly to the left of $a$ and to the right of $b$. Normalize the restrictions to probabilities $L,R$ with means $\ell<a$ and $r>b$. For $y\in[a,b]$ set
+\[
+ K_y=\frac{r-y}{r-\ell}L+\frac{y-\ell}{r-\ell}R .
+\]
+Choose a nonzero submeasure $\eta$ of $\beta_j$ on $[a,b]$ with total mass at most the smaller of the two original portions. Then $\eta'=\int K_y\,\eta(\dd y)\le\alpha_i$ has the same mass and first moment as $\eta$. Replace $\alpha_i$ by $\alpha_i-\eta'+\eta$ and $\beta_j$ by $\beta_j-\eta+\eta'$. This preserves both martingale constraints and the combined terminal marginal, even if $i=j$. The exercise reward is unchanged. The continuation reward increases by
+\[
+ \int\left[\int c_2(x_j,z)K_y(\dd z)-c_2(x_j,y)\right]\eta(\dd y)>0
+\]
+by strict Jensen inequality. This contradicts optimality.
+\end{proof}
+
+\begin{theorem}
+All relaxed optimizers have the same terminal exercise submeasure $\alpha$. If $P=\bar P$ and the map
+\begin{equation}\label{eq:test}
+ A\longmapsto\left(\sum_{i\in A}p_i,\ \sum_{i\in A}p_i x_i\right),
+ \qquad A\subset I,
+\end{equation}
+is injective, then all optimal pairs in \eqref{eq:p} have the same exercise measure.
+\end{theorem}
+\begin{proof}
+Each nonzero $\alpha_i$ is atomless since it is dominated by $\nu$. Hence it gives full mass to $J_i$, as at most two endpoints are excluded. Their countable union $J$ carries $\alpha$ and by Lemma \ref{l:spread} is null for $\beta$. In particular $\alpha\perp\beta$.
+
+Take the average of two relaxed optimizers. This again optimizes the linear relaxed problem. For the average, the separating set $J$ carries both original exercise submeasures and is null for both continuation submeasures. Each exercise submeasure therefore equals $\nu\res J$.
+
+An original optimizer is a relaxed optimizer when $P=\bar P$. Its two rows at $x_i$ are multiples of the same kernel, so singularity forces one of those rows to vanish. For the resulting set $A$ of exercised atoms, the pair in \eqref{eq:test} equals $(\alpha(\R),\int y\,\alpha(\dd y))$ by the martingale property. Injectivity identifies $A$ and thus $\lambda$.
+\end{proof}
+
+For instance, \eqref{eq:test} holds for two distinct initial prices even when the masses coincide. The averaging argument takes place entirely in the relaxation. An average of original optimizers need not be feasible in \eqref{eq:p}.
+
+\begin{thebibliography}{9}
+\bibitem{L} T. Lim, \emph{Optimal exercise decision of American options under model uncertainty}, 2023, \href{https://arxiv.org/abs/2310.14473v2}{arXiv:2310.14473v2}.
+\end{thebibliography}
+\end{document}
